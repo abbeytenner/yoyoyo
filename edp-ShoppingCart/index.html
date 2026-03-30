@@ -1,0 +1,114 @@
+<!doctype html>
+<html lang="en">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <title>SHOP</title>
+    <link rel="stylesheet" href="style.css" />
+  </head>
+  <body>
+    <div id="page">
+    <header>
+      <div class="header-brand">
+        <img
+          class="logo"
+          src="https://encrypted-tbn0.gstatic.com/images?q=tbn:ANd9GcSRwrBCrbOa3a-rin3wXeth0d2ZFnhp-mz-MQ&s"
+          alt="Logo"
+        />
+        <strong>gurt shop</strong>
+      </div>
+      <!-- AUTH AREA -->
+      <div id="auth-area">
+        <button id="auth-btn" onclick="openAuth()">LOGIN / SIGN UP</button>
+        <div id="user-info" style="display:none;">
+          <span id="user-greeting"></span>
+          <button id="logout-btn" onclick="logout()">LOGOUT</button>
+        </div>
+      </div>
+      <button id="cart-btn" onclick="openCart()">
+        CART (<span id="cart-count">0</span>)
+      </button>
+    </header>
+
+    <!-- AUTH MODAL -->
+    <div id="auth-overlay" onclick="closeAuth()"></div>
+    <div id="auth-modal">
+      <div class="auth-tabs">
+        <button class="auth-tab active" id="tab-login" onclick="switchTab('login')">LOGIN</button>
+        <button class="auth-tab" id="tab-signup" onclick="switchTab('signup')">SIGN UP</button>
+      </div>
+
+      <!-- LOGIN FORM -->
+      <div id="form-login" class="auth-form">
+        <div class="auth-field">
+          <label>EMAIL</label>
+          <input type="email" id="login-email" placeholder="you@example.com" />
+        </div>
+        <div class="auth-field">
+          <label>PASSWORD</label>
+          <input type="password" id="login-password" placeholder="••••••••" />
+        </div>
+        <p class="auth-error" id="login-error"></p>
+        <button class="auth-submit" onclick="doLogin()">LOGIN</button>
+      </div>
+
+      <!-- SIGNUP FORM -->
+      <div id="form-signup" class="auth-form" style="display:none;">
+        <div class="auth-field">
+          <label>USERNAME</label>
+          <input type="text" id="signup-username" placeholder="cooluser99" />
+        </div>
+        <div class="auth-field">
+          <label>EMAIL</label>
+          <input type="email" id="signup-email" placeholder="you@example.com" />
+        </div>
+        <div class="auth-field">
+          <label>PASSWORD</label>
+          <input type="password" id="signup-password" placeholder="••••••••" />
+        </div>
+        <div class="auth-field">
+          <label>CONFIRM PASSWORD</label>
+          <input type="password" id="signup-confirm" placeholder="••••••••" />
+        </div>
+        <p class="auth-error" id="signup-error"></p>
+        <button class="auth-submit" onclick="doSignup()">CREATE ACCOUNT</button>
+      </div>
+    </div>
+
+    <!-- CENTERED MAIN AREA -->
+    <main class="centered">
+      <div class="toolbar">
+        <input type="text" id="search" placeholder="Search..." oninput="onSearch()" />
+        <input type="number" id="min-price" placeholder="Min price" oninput="onPriceChange()" />
+        <input type="number" id="max-price" placeholder="Max price" oninput="onPriceChange()" />
+        <span id="result-count"></span>
+      </div>
+      <div class="grid" id="grid">
+        <div class="status">Loading...</div>
+      </div>
+    </main>
+
+    <!-- CART OVERLAY -->
+    <div id="overlay" onclick="closeCart()"></div>
+    <div id="drawer">
+      <div class="drawer-head">
+        <strong>CART</strong>
+        <button id="close-btn" onclick="closeCart()">CLOSE</button>
+      </div>
+      <div class="drawer-items" id="drawer-items"></div>
+      <div class="drawer-foot">
+        <div class="total-row">
+          <span>Total</span>
+          <span id="cart-total">$0.00</span>
+        </div>
+        <button id="checkout-btn" onclick="checkout()">CHECKOUT</button>
+      </div>
+    </div>
+
+    </div><!-- /#page -->
+
+    <div id="toast"></div>
+    <script src="script.js"></script>
+    <script src="auth.js"></script>
+  </body>
+</html>
